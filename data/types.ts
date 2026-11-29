@@ -33,6 +33,41 @@ export interface ChapterDefinition {
   surface: SurfaceClass;
 }
 
+export interface ProjectFlowStep {
+  number: string;
+  label: string;
+  detail: string;
+}
+
+export interface ProjectGalleryShot {
+  id: string;
+  image?: string;
+  alt: string;
+  caption: string;
+  variant?: 'desktop' | 'phone';
+  isPlaceholder?: boolean;
+}
+
+export type CaseStudyApprovalStatus = 'draft' | 'approved';
+
+export interface ProjectCaseStudy {
+  category: string;
+  tagline: string;
+  statusLabel: string;
+  recognition?: string;
+  problem: string;
+  solution: string;
+  cutSubtitle: string;
+  highlights: string[];
+  flowTitle: string;
+  flowSteps: ProjectFlowStep[];
+  gallery: ProjectGalleryShot[];
+  outcome: string;
+  note?: string;
+  seoTitle: string;
+  seoDescription: string;
+}
+
 export interface ProjectItem {
   index: string;
   slug: string;
@@ -43,8 +78,12 @@ export interface ProjectItem {
   summary: VerifiableValue<string>;
   stack: string[];
   stackStatus: VerificationStatus;
+  coverImage?: string;
+  coverAlt?: string;
   repoUrl: VerifiableValue<string>;
   demoUrl: VerifiableValue<string>;
+  caseStudyStatus: CaseStudyApprovalStatus;
+  caseStudy: ProjectCaseStudy;
 }
 
 export interface SkillLayer {
@@ -87,6 +126,7 @@ export interface ReceiptCredential {
   index: string;
   title: string;
   issuer: string;
+  credentialType?: string;
   detail: VerifiableValue<string>;
   credentialUrl: VerifiableValue<string>;
   status: VerificationStatus;
@@ -140,7 +180,7 @@ export interface PortfolioContent {
   };
   footer: {
     volumeLabel: string;
-    fontsCredit: string;
+    leadershipCredit: string;
     stackCredit: string;
     copyrightYear: string;
   };

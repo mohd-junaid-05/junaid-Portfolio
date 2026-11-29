@@ -40,14 +40,15 @@ export function ContactShell() {
         titlePrefix="Next Chapter:"
         titleAccent="Get In Touch."
         titleId="contact-title"
+        reveal={false}
       />
 
       <div className="contact__grid">
-        <p className="contact__lede serif" data-reveal="up">
+        <p className="contact__lede serif">
           {contact.prompt}
         </p>
 
-        <div className="contact__mail" data-reveal="up">
+        <div className="contact__mail">
           <p className="label">Write to</p>
           {emailValue ? (
             <>

@@ -11,10 +11,41 @@ import { TapesDivider } from '@/components/ui/TapesDivider';
 import { portfolioContent } from '@/data/portfolio';
 
 export default function HomePage() {
-  const { openingTapes } = portfolioContent;
+  const { openingTapes, identity, contact } = portfolioContent;
+  const sameAs = contact.socials
+    .map((s) => s.url.value)
+    .filter((url): url is string => Boolean(url));
+
+  const personSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: identity.fullName,
+    jobTitle: 'Full-Stack Developer & AI Engineer',
+    affiliation: [
+      {
+        '@type': 'CollegeOrUniversity',
+        name: 'Shadan College of Engineering and Technology',
+      },
+      {
+        '@type': 'Organization',
+        name: 'NEXUS Coding Club',
+      },
+    ],
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Hyderabad',
+      addressRegion: 'Telangana',
+      addressCountry: 'IN',
+    },
+    ...(sameAs.length > 0 ? { sameAs } : {}),
+  };
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
+      />
       <HeroShell />
       <TapesDivider
         variant="ink-paper"

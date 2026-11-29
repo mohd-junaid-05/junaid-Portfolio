@@ -26,7 +26,7 @@ export function StackShell() {
           chapterName="The Stack"
           titlePrefix="The"
           titleAccent="Stack"
-          intro="Structured technology layers derived from verified workshop topics and candidate project areas."
+          intro="Technologies and engineering practices used across deployed products, Google Cloud skill badges, and NEXUS Coding Club workshops."
           titleId="stack-title"
         />
 

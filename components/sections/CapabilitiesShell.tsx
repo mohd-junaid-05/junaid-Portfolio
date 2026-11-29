@@ -35,7 +35,7 @@ export function CapabilitiesShell() {
         kanji="第七章"
         chapterName="Capabilities"
         titlePrefix="Core Capabilities"
-        intro="Engineering skills and peer workshop practice, each backed by coursework, club sessions, or project builds."
+        intro="Full-stack engineering, grounded AI pipelines, and technical leadership—each backed by deployed products and club workshops."
         titleId="capabilities-title"
       />
 

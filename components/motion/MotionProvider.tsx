@@ -9,6 +9,7 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from 'react';
+import { usePathname } from 'next/navigation';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
@@ -74,6 +75,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
   );
 
   const motionEnabled = computeMotionEnabled(prefersReducedMotion, override);
+  const pathname = usePathname();
   const lenisRef = useRef<Lenis | null>(null);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
@@ -212,7 +214,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
       window.removeEventListener('mj:hydrated', onHydrated);
       cleanupRuntime?.();
     };
-  }, [motionEnabled]);
+  }, [motionEnabled, pathname]);
 
   useEffect(() => {
     const onDocumentClick = (event: MouseEvent) => {

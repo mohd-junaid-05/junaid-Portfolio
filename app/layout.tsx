@@ -53,10 +53,35 @@ const shipporiMincho = Shippori_Mincho({
   variable: '--font-shippori',
 });
 
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+
 export const metadata: Metadata = {
-  title: 'Mohd Junaid — Developer Portfolio',
+  metadataBase: new URL(siteUrl),
+  title: 'Mohd Junaid — Full-Stack Developer & AI Engineer',
   description:
-    'Personal developer portfolio of Mohd Junaid (B.Tech CSE, SCET Hyderabad) showcasing projects, technical stack, experience, credentials, and contact links.',
+    'Portfolio of Mohd Junaid — B.Tech CSE student at SCET Hyderabad, President of NEXUS Coding Club, and builder of Repnex, Roomify, Ghost AI, and NigamSetu.',
+  alternates: {
+    canonical: '/',
+  },
+  openGraph: {
+    type: 'website',
+    locale: 'en_US',
+    url: '/',
+    siteName: 'Mohd Junaid — Full-Stack Developer & AI Engineer',
+    title: 'Mohd Junaid — Full-Stack Developer & AI Engineer',
+    description:
+      'Portfolio of Mohd Junaid — B.Tech CSE student at SCET Hyderabad, President of NEXUS Coding Club, and builder of Repnex, Roomify, Ghost AI, and NigamSetu.',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Mohd Junaid — Full-Stack Developer & AI Engineer',
+    description:
+      'Portfolio of Mohd Junaid — B.Tech CSE student at SCET Hyderabad, President of NEXUS Coding Club, and builder of Repnex, Roomify, Ghost AI, and NigamSetu.',
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 const fontVariables = [

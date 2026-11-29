@@ -116,7 +116,7 @@ export function setupScrollInfrastructure(scope: HTMLElement): gsap.Context {
           yPercent: amount,
           ease: 'none',
           scrollTrigger: {
-            trigger: el.closest('article, section') ?? el,
+            trigger: el.closest('article, .pcard, section') ?? el,
             start: 'top bottom',
             end: 'bottom top',
             scrub: true,
@@ -267,6 +267,53 @@ export function setupScrollInfrastructure(scope: HTMLElement): gsap.Context {
           onEnterBack: revealBatch,
         });
       }
+    }
+
+    // Case study hero cover 3D perspective tilt scrub (reference .case__cover[data-screen="true"])
+    const caseCovers = gsap.utils.toArray<HTMLElement>('.case__cover[data-screen="true"]', scope);
+    for (const cover of caseCovers) {
+      const frame = cover.querySelector<HTMLElement>('.case__frame');
+      if (!frame) continue;
+      gsap.fromTo(
+        frame,
+        {
+          transformPerspective: 1400,
+          rotateX: 16,
+          scale: 0.9,
+          transformOrigin: '50% 35%',
+        },
+        {
+          transformPerspective: 1400,
+          rotateX: 0,
+          scale: 1,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: cover,
+            start: 'top 95%',
+            end: 'center center',
+            scrub: true,
+          },
+        }
+      );
+    }
+
+    // Case study next-project 3D volume pull scrub (reference .nextvol__turn[data-pull="true"])
+    const nextVols = gsap.utils.toArray<HTMLElement>('.nextvol__turn[data-pull="true"]', scope);
+    for (const vol of nextVols) {
+      gsap.fromTo(
+        vol,
+        { x: 70 },
+        {
+          x: 0,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: vol.closest('.case__next') ?? vol,
+            start: 'top bottom',
+            end: 'center center',
+            scrub: true,
+          },
+        }
+      );
     }
 
     scope.setAttribute('data-motion-triggers', String(ScrollTrigger.getAll().length));

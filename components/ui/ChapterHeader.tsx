@@ -6,6 +6,7 @@ interface ChapterHeaderProps {
   titleAccent?: string;
   intro?: string;
   titleId: string;
+  reveal?: boolean;
 }
 
 /**
@@ -20,7 +21,10 @@ export function ChapterHeader({
   titleAccent,
   intro,
   titleId,
+  reveal = true,
 }: ChapterHeaderProps) {
+  const revealAttr = reveal ? 'up' : undefined;
+
   return (
     <header className="chead">
       <span
@@ -30,7 +34,7 @@ export function ChapterHeader({
       >
         {number}
       </span>
-      <p className="chead__label label" data-reveal="up">
+      <p className="chead__label label" data-reveal={revealAttr}>
         <span className="jp" aria-hidden="true">
           {kanji}
         </span>
@@ -38,7 +42,7 @@ export function ChapterHeader({
           {'//'} Chapter {number} &mdash; {chapterName}
         </span>
       </p>
-      <h2 id={titleId} className="chead__title display" data-reveal="up">
+      <h2 id={titleId} className="chead__title display" data-reveal={revealAttr}>
         {titlePrefix}
         {titleAccent ? (
           <>
@@ -48,7 +52,7 @@ export function ChapterHeader({
         ) : null}
       </h2>
       {intro ? (
-        <p className="chead__intro" data-reveal="up">
+        <p className="chead__intro" data-reveal={revealAttr}>
           {intro}
         </p>
       ) : null}

@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import Link from 'next/link';
 import type { ProjectItem } from '@/data/types';
 import { ContentStatus } from '@/components/ui/ContentStatus';
 
@@ -69,14 +71,29 @@ function ProjectCoverArt({ index, name }: { index: string; name: string }) {
  * structure (`E-012`, `E-013`, `E-034`, `work-css-rules.json`).
  */
 export function ProjectCard({ project }: ProjectCardProps) {
-  const primaryUrl = project.demoUrl.value || project.repoUrl.value;
-  const hasAnyLink = Boolean(project.repoUrl.value || project.demoUrl.value);
-
   return (
-    <article id={`panel-${project.slug}`} className="pcard" data-reveal="up">
+    <Link
+      id={`panel-${project.slug}`}
+      href={`/work/${project.slug}`}
+      className="pcard"
+      data-reveal="up"
+      data-cursor="OPEN"
+    >
       <div className="pcard__media">
         <div className="pcard__img" data-parallax="7">
-          <ProjectCoverArt index={project.index} name={project.name} />
+          {project.coverImage ? (
+            <div className="pcard__cover-art">
+              <Image
+                src={project.coverImage}
+                alt={project.coverAlt ?? `${project.name} application screenshot`}
+                fill
+                sizes="(max-width: 899px) 100vw, 55vw"
+                className="pcard__cover-img"
+              />
+            </div>
+          ) : (
+            <ProjectCoverArt index={project.index} name={project.name} />
+          )}
         </div>
         <div className="pcard__tone tone" aria-hidden="true" />
         <span className="pcard__index display" aria-hidden="true">
@@ -105,41 +122,14 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="pcard__foot label">
           <span>
             {project.stack.length > 0
-              ? project.stack.join(' · ')
+              ? project.stack.slice(0, 4).join(' · ')
               : `Stack: ${project.stackStatus.toUpperCase()}`}
           </span>
-
-          <div className="pcard__actions">
-            {project.repoUrl.value ? (
-              <a
-                href={project.repoUrl.value}
-                className="pcard__open textlink"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="OPEN"
-              >
-                Source <span aria-hidden="true">&rarr;</span>
-              </a>
-            ) : null}
-            {project.demoUrl.value ? (
-              <a
-                href={project.demoUrl.value}
-                className="pcard__open textlink"
-                target="_blank"
-                rel="noopener noreferrer"
-                data-cursor="OPEN"
-              >
-                Demo <span aria-hidden="true">&rarr;</span>
-              </a>
-            ) : null}
-            {!hasAnyLink && !primaryUrl ? (
-              <span className="pcard__open">
-                Links: {project.repoUrl.status.toUpperCase()}
-              </span>
-            ) : null}
-          </div>
+          <span className="pcard__open">
+            Read <span aria-hidden="true">&rarr;</span>
+          </span>
         </div>
       </div>
-    </article>
+    </Link>
   );
 }

@@ -25,7 +25,7 @@ export function WorkShell() {
         chapterName="Selected Work"
         titlePrefix="Selected"
         titleAccent="Work"
-        intro="Core projects from the portfolio. Descriptions, stacks, and links remain explicitly marked TBD until owner verification."
+        intro="Four full-stack AI applications shipped in 2026 across AST code analysis, 3D floor-plan rendering, multiplayer architecture, and civic verification."
         titleId="work-title"
       />
 

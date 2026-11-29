@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import { useMotionRuntime } from '@/components/motion/MotionProvider';
 import { MotionToggle } from '@/components/ui/MotionToggle';
 import { ThemeSwitcher } from '@/components/ui/ThemeSwitcher';
@@ -55,9 +56,13 @@ export function MobileMenuController() {
   }, []);
 
   const handleLinkClick = (event: React.MouseEvent<HTMLAnchorElement>, id: string) => {
-    event.preventDefault();
+    if (window.location.pathname === '/') {
+      event.preventDefault();
+      closeMenu(false);
+      scrollToHash(`#${id}`);
+      return;
+    }
     closeMenu(false);
-    scrollToHash(`#${id}`);
   };
 
   return (
@@ -99,8 +104,8 @@ export function MobileMenuController() {
           <ol className="menu__list">
             {CHAPTERS.map((chapter) => (
               <li key={chapter.id}>
-                <a
-                  href={`#${chapter.id}`}
+                <Link
+                  href={`/#${chapter.id}`}
                   className="menu__link"
                   onClick={(event) => handleLinkClick(event, chapter.id)}
                 >
@@ -109,7 +114,7 @@ export function MobileMenuController() {
                   <span className="menu__jp" aria-hidden="true" lang="ja">
                     {chapter.kanji}
                   </span>
-                </a>
+                </Link>
               </li>
             ))}
           </ol>

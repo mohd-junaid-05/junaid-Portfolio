@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import type { ProjectItem } from '@/data/types';
 
 interface ProjectShelfProps {
@@ -48,8 +49,8 @@ export function ProjectShelf({ projects }: ProjectShelfProps) {
 
               return (
                 <div key={project.slug} className="tome__place">
-                  <a
-                    href={`#panel-${project.slug}`}
+                  <Link
+                    href={`/work/${project.slug}`}
                     className={`tome ${variantClass}${isPulled ? ' is-pulled' : ''}`}
                     style={
                       {
@@ -57,7 +58,7 @@ export function ProjectShelf({ projects }: ProjectShelfProps) {
                         '--k': heightScale,
                       } as React.CSSProperties
                     }
-                    aria-label={`Jump to ${project.name} (Project ${project.index})`}
+                    aria-label={`Open ${project.name} case study (Project ${project.index})`}
                     data-cursor="OPEN"
                     onClick={() => handleTomeClick(project.slug)}
                   >
@@ -79,7 +80,7 @@ export function ProjectShelf({ projects }: ProjectShelfProps) {
                       <span className="tome__face tome__side" aria-hidden="true" />
                       <span className="tome__face tome__top" aria-hidden="true" />
                     </span>
-                  </a>
+                  </Link>
                 </div>
               );
             })}

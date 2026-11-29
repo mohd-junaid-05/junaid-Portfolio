@@ -36,8 +36,8 @@ export function SiteFooter() {
           <p>{identity.eyebrow.value ?? 'TBD'}</p>
         </div>
         <div>
-          <span className="label">Set in</span>
-          <p>{footer.fontsCredit}</p>
+          <span className="label">Leadership</span>
+          <p>{footer.leadershipCredit}</p>
         </div>
         <div>
           <span className="label">Made with</span>

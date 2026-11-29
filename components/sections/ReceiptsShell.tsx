@@ -21,7 +21,7 @@ export function ReceiptsShell() {
         chapterName="Credentials"
         titlePrefix="Verified"
         titleAccent="Receipts"
-        intro="Learning credentials and skill badges tracked in the personal inventory. Public badge names and verification URLs remain pending confirmation."
+        intro="Certifications, Google Cloud skill badges, NxtWave coursework, buildathon demonstrations, and technical workshops."
         titleId="receipts-title"
       />
 

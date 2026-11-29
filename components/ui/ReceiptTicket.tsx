@@ -16,7 +16,10 @@ export function ReceiptTicket({ receipt }: ReceiptTicketProps) {
 
   return (
     <li className="ticket" data-reveal="up">
-      <p className="ticket__no label">Receipt No. {receipt.index}</p>
+      <p className="ticket__no label">
+        Receipt No. {receipt.index}
+        {receipt.credentialType ? ` · ${receipt.credentialType}` : ''}
+      </p>
       <h3 className="ticket__rank display">{receipt.title}</h3>
       <p className="ticket__event">{receipt.issuer}</p>
       <p className="ticket__detail label">{detailText}</p>
