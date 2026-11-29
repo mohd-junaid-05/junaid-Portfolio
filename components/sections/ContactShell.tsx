@@ -25,11 +25,13 @@ export function ContactShell() {
       <div className="tone contact__tone" aria-hidden="true" />
       <div className="contact__art" aria-hidden="true" data-parallax="-10">
         <Image
-          src="/art/contact-cityscape.svg"
+          src="/illustrations/contact/wanderer-moonlight.webp"
           alt=""
-          width={1200}
-          height={800}
-          sizes="(max-width: 899px) 100vw, min(78vw, 76rem)"
+          width={1600}
+          height={747}
+          sizes="(max-width: 899px) 100vw, min(86vw, 84rem)"
+          data-zoom-from="1"
+          data-zoom="1.10"
         />
       </div>
 
@@ -52,12 +54,17 @@ export function ContactShell() {
           <p className="label">Write to</p>
           {emailValue ? (
             <>
-              <a href={`mailto:${emailValue}`} className="contact__email display">
+              <a
+                href={`mailto:${emailValue}`}
+                className="contact__email display"
+                data-cursor="Write"
+                data-reveal="chars"
+              >
                 {emailValue}
               </a>
               <div className="contact__actions">
-                <a href={`mailto:${emailValue}`} className="btn">
-                  Send email <span aria-hidden="true">→</span>
+                <a href={`mailto:${emailValue}`} className="btn" data-magnetic="true">
+                  Send email <span className="arrow" aria-hidden="true">→</span>
                 </a>
                 <CopyEmailButton email={emailValue} />
               </div>

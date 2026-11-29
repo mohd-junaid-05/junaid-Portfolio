@@ -22,11 +22,13 @@ export function CapabilitiesShell() {
     >
       <div className="services__art" aria-hidden="true" data-parallax="-8">
         <Image
-          src="/art/capabilities-aura.svg"
+          src="/illustrations/services/wanderer-services.webp"
           alt=""
-          width={900}
-          height={900}
+          width={1536}
+          height={1024}
           sizes="(max-width: 899px) 120vw, min(58vw, 54rem)"
+          data-zoom-from="1.08"
+          data-zoom="1"
         />
       </div>
 
@@ -42,8 +44,8 @@ export function CapabilitiesShell() {
       <CapabilitiesList items={capabilities} />
 
       <div className="svc__cta" data-reveal="up">
-        <a className="btn" href="#contact">
-          Get in touch <span aria-hidden="true">→</span>
+        <a className="btn" href="#contact" data-magnetic="true">
+          Get in touch <span className="arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </section>

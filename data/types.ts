@@ -122,12 +122,35 @@ export interface ExperienceItem {
   status: VerificationStatus;
 }
 
+export type EvidenceClassification =
+  | 'CERTIFICATE_PROVIDED'
+  | 'USER_PROVIDED_ANNOUNCEMENT'
+  | 'LINK_VERIFIED'
+  | 'VERIFICATION_PENDING'
+  | 'EXPIRED_CREDENTIAL';
+
+export interface ReceiptEvidenceLink {
+  label: string;
+  url: string;
+  verified: boolean;
+}
+
 export interface ReceiptCredential {
+  id: string;
   index: string;
   title: string;
+  fullName: string;
   issuer: string;
-  credentialType?: string;
+  credentialType: string;
+  issueDate: string;
+  expirationDate?: string;
   detail: VerifiableValue<string>;
+  highlights?: string[];
+  skills?: string[];
+  evidenceClassification: EvidenceClassification;
+  evidenceNote: string;
+  evidenceLinks?: ReceiptEvidenceLink[];
+  certificateImage?: string;
   credentialUrl: VerifiableValue<string>;
   status: VerificationStatus;
 }

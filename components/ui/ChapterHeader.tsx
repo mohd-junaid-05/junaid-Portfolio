@@ -42,7 +42,11 @@ export function ChapterHeader({
           {'//'} Chapter {number} &mdash; {chapterName}
         </span>
       </p>
-      <h2 id={titleId} className="chead__title display" data-reveal={revealAttr}>
+      <h2
+        id={titleId}
+        className="chead__title display"
+        data-reveal={reveal ? 'lines' : undefined}
+      >
         {titlePrefix}
         {titleAccent ? (
           <>

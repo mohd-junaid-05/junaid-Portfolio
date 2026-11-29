@@ -29,10 +29,10 @@ export function MangaVolume3D({
             </p>
             <Image
               className="volume__art"
-              src="/art/hero-silhouette.png"
+              src="/illustrations/opening/hero-wanderer.webp"
               alt=""
-              width={400}
-              height={320}
+              width={1219}
+              height={1290}
               sizes="220px"
               loading="eager"
             />

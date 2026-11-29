@@ -19,6 +19,7 @@ import {
   revealAllImmediately,
   setupScrollInfrastructure,
 } from '@/lib/motion/gsapRegistry';
+import { resetScrollState, tickScrollFrame } from '@/lib/motion/scrollState';
 import {
   computeMotionEnabled,
   getMotionOverrideServerSnapshot,
@@ -154,10 +155,12 @@ export function MotionProvider({ children }: { children: ReactNode }) {
 
       const lenis = new Lenis(LENIS_OPTIONS);
       lenisRef.current = lenis;
+      resetScrollState(window.scrollY);
 
       const unsubscribeLenis = lenis.on('scroll', ScrollTrigger.update);
-      const onTick = (timeSeconds: number) => {
+      const onTick = (timeSeconds: number, deltaTimeMs: number) => {
         lenis.raf(timeSeconds * 1000);
+        tickScrollFrame(window.scrollY, deltaTimeMs / 1000);
       };
 
       gsap.ticker.add(onTick);

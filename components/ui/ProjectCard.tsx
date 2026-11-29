@@ -1,7 +1,13 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
+import gsap from 'gsap';
 import type { ProjectItem } from '@/data/types';
 import { ContentStatus } from '@/components/ui/ContentStatus';
+import { useMotionRuntime } from '@/components/motion/MotionProvider';
+import { POINTER_CONFIG, RESPONSIVE_GATES } from '@/lib/motion/config';
 
 interface ProjectCardProps {
   project: ProjectItem;
@@ -67,33 +73,97 @@ function ProjectCoverArt({ index, name }: { index: string; name: string }) {
 }
 
 /**
- * Manga-style project panel card (`.pcard`) matching the verified reference
- * structure (`E-012`, `E-013`, `E-034`, `work-css-rules.json`).
+ * Manga-style project panel card (`.pcard`) with separated scroll-driven
+ * parallax (`[data-parallax="6"]` on `.pcard__img`) and pointer-driven
+ * thumbnail response (`.pcard__pointer` via `gsap.quickTo`).
  */
 export function ProjectCard({ project }: ProjectCardProps) {
+  const { motionEnabled } = useMotionRuntime();
+  const cardRef = useRef<HTMLAnchorElement | null>(null);
+  const pointerLayerRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const card = cardRef.current;
+    const pointerLayer = pointerLayerRef.current;
+    if (!card || !pointerLayer) return;
+
+    const finePointer =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia(RESPONSIVE_GATES.hoverPointerQuery).matches;
+
+    if (!motionEnabled || !finePointer) {
+      gsap.killTweensOf(pointerLayer);
+      pointerLayer.style.removeProperty('transform');
+      return;
+    }
+
+    const dur = POINTER_CONFIG.thumbSmoothingSec;
+    const qx = gsap.quickTo(pointerLayer, 'x', { duration: dur, ease: 'power3.out' });
+    const qy = gsap.quickTo(pointerLayer, 'y', { duration: dur, ease: 'power3.out' });
+    const qs = gsap.quickTo(pointerLayer, 'scale', { duration: 0.38, ease: 'expo.out' });
+    const qrx = gsap.quickTo(pointerLayer, 'rotateX', { duration: dur, ease: 'power3.out' });
+    const qry = gsap.quickTo(pointerLayer, 'rotateY', { duration: dur, ease: 'power3.out' });
+
+    const onPointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
+      const rect = card.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
+      const nx = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width) * 2 - 1));
+      const ny = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height) * 2 - 1));
+
+      qx(-nx * POINTER_CONFIG.thumbMaxTranslateX);
+      qy(-ny * POINTER_CONFIG.thumbMaxTranslateY);
+      qs(POINTER_CONFIG.thumbHoverScale);
+      qrx(ny * POINTER_CONFIG.thumbTiltDeg);
+      qry(-nx * POINTER_CONFIG.thumbTiltDeg);
+    };
+
+    const onPointerLeave = () => {
+      qx(0);
+      qy(0);
+      qs(1);
+      qrx(0);
+      qry(0);
+    };
+
+    card.addEventListener('pointermove', onPointerMove, { passive: true });
+    card.addEventListener('pointerleave', onPointerLeave, { passive: true });
+
+    return () => {
+      card.removeEventListener('pointermove', onPointerMove);
+      card.removeEventListener('pointerleave', onPointerLeave);
+      gsap.killTweensOf(pointerLayer);
+      pointerLayer.style.removeProperty('transform');
+    };
+  }, [motionEnabled]);
+
   return (
     <Link
+      ref={cardRef}
       id={`panel-${project.slug}`}
       href={`/work/${project.slug}`}
       className="pcard"
-      data-reveal="up"
+      data-reveal="clip"
       data-cursor="OPEN"
     >
       <div className="pcard__media">
-        <div className="pcard__img" data-parallax="7">
-          {project.coverImage ? (
-            <div className="pcard__cover-art">
-              <Image
-                src={project.coverImage}
-                alt={project.coverAlt ?? `${project.name} application screenshot`}
-                fill
-                sizes="(max-width: 899px) 100vw, 55vw"
-                className="pcard__cover-img"
-              />
-            </div>
-          ) : (
-            <ProjectCoverArt index={project.index} name={project.name} />
-          )}
+        <div className="pcard__img" data-parallax="6">
+          <div ref={pointerLayerRef} className="pcard__pointer">
+            {project.coverImage ? (
+              <div className="pcard__cover-art">
+                <Image
+                  src={project.coverImage}
+                  alt={project.coverAlt ?? `${project.name} application screenshot`}
+                  fill
+                  sizes="(max-width: 899px) 100vw, 55vw"
+                  className="pcard__cover-img"
+                />
+              </div>
+            ) : (
+              <ProjectCoverArt index={project.index} name={project.name} />
+            )}
+          </div>
         </div>
         <div className="pcard__tone tone" aria-hidden="true" />
         <span className="pcard__index display" aria-hidden="true">

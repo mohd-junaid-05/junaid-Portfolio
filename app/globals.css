@@ -310,6 +310,16 @@ em.serif {
   --btn-fg: var(--on-accent);
 }
 
+.btn .arrow {
+  display: inline-block;
+  transition: transform var(--f6) var(--ease-slam);
+}
+
+.btn:hover .arrow,
+.btn:focus-visible .arrow {
+  transform: translateX(4px);
+}
+
 .btn--ghost {
   --btn-bg: transparent;
   --btn-fg: var(--ink);
@@ -1025,13 +1035,16 @@ html[data-loading] .hero [data-intro] {
   bottom: 0;
   z-index: -1;
   width: min(60vw, 70rem);
-  height: 76%;
+  height: 82%;
   will-change: transform;
   pointer-events: none;
-  mask-image:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 12%),
-    linear-gradient(90deg, rgba(0, 0, 0, 0) 20%, rgb(0, 0, 0) 40%);
-  mask-composite: intersect;
+  mask-image: linear-gradient(90deg, rgba(0, 0, 0, 0) 0%, rgb(0, 0, 0) 24%);
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero__art {
+    height: 68%;
+  }
 }
 
 .living {
@@ -1039,13 +1052,26 @@ html[data-loading] .hero [data-intro] {
   inset: 0;
 }
 
-.living__img {
+.living__img,
+.living__canvas {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: right bottom;
   mix-blend-mode: multiply;
+  pointer-events: none;
+}
+
+.living__canvas:not([data-ready="true"]),
+html[data-motion="off"] .living__canvas {
+  opacity: 0;
+  visibility: hidden;
+}
+
+html:not([data-motion="off"]) .living:has(.living__canvas[data-ready="true"]) .living__img {
+  opacity: 0;
 }
 
 .hero__stage {
@@ -1226,11 +1252,16 @@ html[data-loading] .hero__inkmask {
     top: var(--bar-h);
     bottom: auto;
     width: 84vw;
-    height: 30svh;
+    height: 34svh;
     mask-image:
-      linear-gradient(rgb(0, 0, 0) 55%, rgba(0, 0, 0, 0) 96%),
-      linear-gradient(90deg, rgba(0, 0, 0, 0) 10%, rgb(0, 0, 0) 50%);
+      linear-gradient(rgb(0, 0, 0) 62%, rgba(0, 0, 0, 0) 96%),
+      linear-gradient(90deg, rgba(0, 0, 0, 0) 10%, rgb(0, 0, 0) 48%);
     mask-composite: intersect;
+  }
+
+  .hero__art .living__img {
+    object-fit: contain;
+    object-position: right bottom;
   }
 
   .hero__name {
@@ -1334,8 +1365,8 @@ html[data-loading] .hero__inkmask {
 }
 
 .tapes--paper-ink .tape--a {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
 }
 
 .tapes--paper-ink .tape--b {
@@ -1357,6 +1388,10 @@ html[data-loading] .hero__inkmask {
 .tape--b .tape__track {
   animation-duration: 58s;
   animation-direction: reverse;
+}
+
+html.js[data-motion='on'] .tape__track {
+  animation: none;
 }
 
 .tape__run {
@@ -1499,6 +1534,14 @@ html[data-loading] .hero__inkmask {
   display: block;
   width: 100%;
   height: 116%;
+  perspective: 900px;
+}
+
+.pcard__pointer {
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  transform-style: preserve-3d;
 }
 
 .pcard__cover-art {
@@ -1792,6 +1835,13 @@ html[data-loading] .hero__inkmask {
   transform-style: preserve-3d;
 }
 
+.tome__lean {
+  display: block;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
 .tome__place:last-child {
   margin-left: calc(2.1 * var(--u));
   transform-origin: 100% 100%;
@@ -1943,6 +1993,35 @@ html[data-loading] .hero__inkmask {
 
 html[data-motion='off'] .tome__box {
   transition: none;
+}
+
+.shelf__info {
+  margin-top: 1.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
+  min-height: 2.8rem;
+}
+
+.shelf__info-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.65rem 1.25rem;
+}
+
+.shelf__info-inner--idle {
+  color: var(--mute);
+}
+
+.shelf__info-title {
+  font-size: clamp(1.2rem, 2vw, 1.6rem);
+  line-height: 1;
+}
+
+.shelf__info-desc {
+  font-size: 0.92rem;
+  color: var(--mute);
+  max-width: 60ch;
 }
 
 /* Chapter 03 — The Stack (sticky drawer-tab cards) */
@@ -2124,7 +2203,7 @@ html[data-motion='off'] .tome__box {
 
 .statement__art img {
   object-fit: cover;
-  object-position: 50% 40%;
+  object-position: 50% 50%;
 }
 
 .statement__cut::after {
@@ -2292,7 +2371,7 @@ html[data-motion='off'] .statement__lines {
 /* Background illustration (multiply-blended artwork) */
 .spanel__bg {
   position: absolute;
-  inset: 0;
+  inset: -8%;
   z-index: -1;
   overflow: hidden;
   mix-blend-mode: multiply;
@@ -2308,6 +2387,38 @@ html[data-motion='off'] .statement__lines {
 .spanel.on-ink .spanel__bg {
   mix-blend-mode: screen;
   opacity: 0.24;
+}
+
+.spage__panel--place .spanel__bg-img {
+  object-position: 42% 35%;
+}
+
+.spage__panel--deadline .spanel__bg-img {
+  object-position: 75% 28%;
+  transform: scale(1.12);
+  transform-origin: 82% 45%;
+}
+
+html[data-motion="off"] .spage__panel--deadline .spanel__bg-img {
+  transform: scale(1.12);
+}
+
+.spage__panel--motto .spanel__bg {
+  mix-blend-mode: normal;
+  opacity: 0.68;
+}
+
+.spage__panel--motto .spanel__bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(10, 10, 10, 0.86) 0%,
+    rgba(10, 10, 10, 0.48) 55%,
+    rgba(10, 10, 10, 0.34) 100%
+  );
+  pointer-events: none;
 }
 
 /* Halftone dot overlay on light panels */
@@ -2710,11 +2821,18 @@ html[data-motion='off'] .ink-trail {
   color: var(--mute);
 }
 
+.ticket__head {
+  position: relative;
+  min-height: 2.5rem;
+}
+
 .ticket__rank {
-  max-width: 9ch;
+  max-width: calc(100% - 6.75rem);
   margin: 0;
-  font-size: clamp(2.5rem, 4.3vw, 3.9rem);
+  font-size: clamp(1.85rem, 2.7vw, 2.95rem);
   line-height: 0.95;
+  overflow-wrap: normal;
+  hyphens: none;
 }
 
 .ticket__event {
@@ -2745,6 +2863,13 @@ html[data-motion='off'] .ink-trail {
   margin-right: 0.35rem;
 }
 
+.ticket__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.9rem;
+  align-items: baseline;
+}
+
 .ticket__note {
   margin: 0;
   font-size: 0.8125rem;
@@ -2753,14 +2878,14 @@ html[data-motion='off'] .ink-trail {
 
 .ticket__stamp {
   position: absolute;
-  top: 3.6rem;
-  right: 1.1rem;
+  top: 0.1rem;
+  right: 0;
   padding: 0.28em 0.5em 0.2em;
   border: 3px solid currentColor;
   border-radius: 4px;
   color: var(--accent);
   opacity: 0.92;
-  font-size: clamp(1.1rem, 1.7vw, 1.6rem);
+  font-size: clamp(1.05rem, 1.5vw, 1.45rem);
   line-height: 1;
   rotate: -9deg;
   pointer-events: none;
@@ -2797,7 +2922,7 @@ html[data-motion='off'] .ink-trail {
   }
 
   .ticket:nth-child(-n + 3) .ticket__rank {
-    font-size: clamp(3.2rem, 5.6vw, 5.6rem);
+    font-size: clamp(2.4rem, 3.7vw, 3.85rem);
   }
 }
 
@@ -2933,12 +3058,12 @@ html[data-motion='off'] .ink-trail {
   top: 0;
   right: 0;
   z-index: -1;
-  opacity: 0.8;
-  width: min(78vw, 76rem);
+  opacity: 0.84;
+  width: min(86vw, 84rem);
   height: min(100%, 52rem);
   mask-image:
-    linear-gradient(90deg, transparent 0%, #000 55%),
-    linear-gradient(#000 45%, transparent 100%);
+    linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.5) 22%, #000 45%),
+    linear-gradient(#000 50%, transparent 100%);
   mask-composite: intersect;
   pointer-events: none;
 }
@@ -2947,14 +3072,18 @@ html[data-motion='off'] .ink-trail {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 30% 30%;
+  object-position: 35% 40%;
 }
 
 @media (max-width: 899px) {
   .contact__art {
-    opacity: 0.55;
+    opacity: 0.58;
     width: 100%;
     height: 26rem;
+  }
+
+  .contact__art img {
+    object-position: 32% 35%;
   }
 }
 
@@ -3235,7 +3364,7 @@ a.contact__link:focus-visible .label {
   width: 100%;
   min-height: 0;
   object-fit: cover;
-  object-position: 78% 60%;
+  object-position: 76% 35%;
   mix-blend-mode: multiply;
   border-block: 2px solid var(--ink);
 }

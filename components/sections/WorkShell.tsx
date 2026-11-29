@@ -31,7 +31,7 @@ export function WorkShell() {
 
       <ol className="panels">
         {featured.map((project) => (
-          <li key={project.slug} className="panel">
+          <li key={project.slug} className="panel" data-tilt="true">
             <ProjectCard project={project} />
           </li>
         ))}

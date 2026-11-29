@@ -1,8 +1,9 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
 import { useMotionRuntime } from '@/components/motion/MotionProvider';
-import { RESPONSIVE_GATES } from '@/lib/motion/config';
+import { POINTER_CONFIG, RESPONSIVE_GATES } from '@/lib/motion/config';
 
 interface TrailPoint {
   x: number;
@@ -10,11 +11,13 @@ interface TrailPoint {
   born: number;
 }
 
-const TRAIL_LIFETIME_MS = 320;
+const TRAIL_LIFETIME_MS = 340;
+const MAX_TRAIL_POINTS = 28;
 
 /**
- * Desktop-only custom accent cursor, Canvas 2D ink-brush trail, and `[data-magnetic="true"]`
- * button nudge. Automatically inactive on touch devices and when motion is off.
+ * Desktop-only custom accent cursor, smoothed Canvas 2D ink-brush trail,
+ * and `[data-magnetic="true"]` button nudge. Automatically inactive on touch
+ * devices, hidden tabs, and when motion is disabled.
  */
 export function CursorFx() {
   const { motionEnabled } = useMotionRuntime();
@@ -34,6 +37,7 @@ export function CursorFx() {
 
     if (!motionEnabled || !finePointer) {
       cursorEl.classList.remove('is-on', 'is-link', 'is-label');
+      cursorEl.style.removeProperty('transform');
       labelEl.textContent = '';
       const ctx = canvas.getContext('2d');
       ctx?.clearRect(0, 0, canvas.width, canvas.height);
@@ -47,6 +51,9 @@ export function CursorFx() {
     let inkColor =
       getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#0a0a0a';
 
+    const quickX = gsap.quickTo(cursorEl, 'x', { duration: 0.08, ease: 'power3.out' });
+    const quickY = gsap.quickTo(cursorEl, 'y', { duration: 0.08, ease: 'power3.out' });
+
     const resizeCanvas = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(window.innerWidth * dpr);
@@ -57,10 +64,12 @@ export function CursorFx() {
     };
     resizeCanvas();
 
-    const themeObserver = new MutationObserver(() => {
+    const syncThemeInk = () => {
       inkColor =
         getComputedStyle(document.documentElement).getPropertyValue('--ink').trim() || '#0a0a0a';
-    });
+    };
+
+    const themeObserver = new MutationObserver(syncThemeInk);
     themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
@@ -68,7 +77,7 @@ export function CursorFx() {
 
     const drawTrail = (now: number) => {
       rafId = 0;
-      if (!ctx) return;
+      if (!ctx || document.hidden) return;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       while (points.length > 0 && now - points[0].born > TRAIL_LIFETIME_MS) {
@@ -84,12 +93,15 @@ export function CursorFx() {
         const p0 = points[i - 1];
         const p1 = points[i];
         const age = (now - p1.born) / TRAIL_LIFETIME_MS;
-        const alpha = Math.max(0, (1 - age) * 0.24);
-        ctx.globalAlpha = alpha;
-        ctx.lineWidth = Math.max(0.8, (1 - age) * 4.2);
+        const life = Math.max(0, 1 - age);
+        const midX = (p0.x + p1.x) * 0.5;
+        const midY = (p0.y + p1.y) * 0.5;
+
+        ctx.globalAlpha = life * 0.22;
+        ctx.lineWidth = Math.max(0.75, life * 4.0);
         ctx.beginPath();
         ctx.moveTo(p0.x, p0.y);
-        ctx.lineTo(p1.x, p1.y);
+        ctx.quadraticCurveTo(p0.x, p0.y, midX, midY);
         ctx.stroke();
       }
       ctx.globalAlpha = 1;
@@ -101,7 +113,14 @@ export function CursorFx() {
 
     const resetMagnet = () => {
       if (activeMagnet) {
-        activeMagnet.style.removeProperty('transform');
+        gsap.to(activeMagnet, {
+          x: 0,
+          y: 0,
+          duration: 0.32,
+          ease: 'expo.out',
+          overwrite: 'auto',
+          clearProps: 'transform',
+        });
         activeMagnet = null;
       }
     };
@@ -111,14 +130,15 @@ export function CursorFx() {
       const { clientX: x, clientY: y } = event;
 
       cursorEl.classList.add('is-on');
-      cursorEl.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      quickX(x);
+      quickY(y);
 
       const target = event.target instanceof Element ? event.target : null;
-      const labelled = target?.closest<HTMLElement>('[data-cursor-label]');
+      const labelled = target?.closest<HTMLElement>('[data-cursor], [data-cursor-label]');
       const interactive = target?.closest<HTMLElement>('a, button, summary, [role="button"]');
 
       if (labelled) {
-        const text = labelled.dataset.cursorLabel || 'Open';
+        const text = labelled.dataset.cursor || labelled.dataset.cursorLabel || 'Open';
         if (labelEl.textContent !== text) labelEl.textContent = text;
         cursorEl.classList.add('is-label');
         cursorEl.classList.remove('is-link');
@@ -134,16 +154,24 @@ export function CursorFx() {
       }
       if (magnet) {
         const r = magnet.getBoundingClientRect();
-        const dx = ((x - (r.left + r.width / 2)) / Math.max(1, r.width / 2)) * 12;
-        const dy = ((y - (r.top + r.height / 2)) / Math.max(1, r.height / 2)) * 6;
-        magnet.style.transform = `translate3d(${dx.toFixed(2)}px, ${dy.toFixed(2)}px, 0)`;
+        const nx = (x - (r.left + r.width / 2)) / Math.max(1, r.width / 2);
+        const ny = (y - (r.top + r.height / 2)) / Math.max(1, r.height / 2);
+        const dx = Math.max(-1, Math.min(1, nx)) * POINTER_CONFIG.magnetMaxX;
+        const dy = Math.max(-1, Math.min(1, ny)) * POINTER_CONFIG.magnetMaxY;
+        gsap.to(magnet, {
+          x: dx,
+          y: dy,
+          duration: 0.22,
+          ease: 'power2.out',
+          overwrite: 'auto',
+        });
         activeMagnet = magnet;
       }
 
       const last = points[points.length - 1];
       if (!last || Math.hypot(x - last.x, y - last.y) > 4) {
         points.push({ x, y, born: performance.now() });
-        if (points.length > 26) points.shift();
+        if (points.length > MAX_TRAIL_POINTS) points.shift();
         if (!rafId) rafId = window.requestAnimationFrame(drawTrail);
       }
     };
@@ -153,9 +181,19 @@ export function CursorFx() {
       resetMagnet();
     };
 
+    const onVisibilityChange = () => {
+      if (document.hidden && rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+        points.length = 0;
+        ctx?.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    };
+
     window.addEventListener('pointermove', onPointerMove, { passive: true });
     window.addEventListener('resize', resizeCanvas, { passive: true });
     document.documentElement.addEventListener('mouseleave', onPointerLeave);
+    document.addEventListener('visibilitychange', onVisibilityChange);
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
@@ -163,7 +201,10 @@ export function CursorFx() {
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('resize', resizeCanvas);
       document.documentElement.removeEventListener('mouseleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       cursorEl.classList.remove('is-on', 'is-link', 'is-label');
+      gsap.killTweensOf(cursorEl);
+      cursorEl.style.removeProperty('transform');
       resetMagnet();
       ctx?.clearRect(0, 0, canvas.width, canvas.height);
     };

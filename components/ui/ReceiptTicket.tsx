@@ -6,27 +6,51 @@ interface ReceiptTicketProps {
 
 /**
  * Single serrated paper receipt card for Chapter 06 (`#receipts`).
- * Renders verified public links when approved, or explicit pending notes without fabricating URLs.
+ * Renders verified evidence links when available, or truthful public-facing evidence notes without fabricating URLs.
  */
 export function ReceiptTicket({ receipt }: ReceiptTicketProps) {
   const isVerified = receipt.status === 'verified';
   const stampText = isVerified ? 'RECEIVED' : 'PENDING';
-  const detailText = receipt.detail.value ?? receipt.detail.note ?? 'Details pending confirmation.';
-  const hasUrl = Boolean(receipt.credentialUrl.value);
+  const detailText = receipt.detail.value ?? receipt.detail.note ?? 'Details unavailable.';
+  const verifiedLinks = receipt.evidenceLinks?.filter((link) => link.verified && Boolean(link.url)) ?? [];
+  const hasSingleUrl = verifiedLinks.length === 0 && Boolean(receipt.credentialUrl.value);
 
   return (
-    <li className="ticket" data-reveal="up">
+    <li className="ticket" data-reveal="fold">
       <p className="ticket__no label">
         Receipt No. {receipt.index}
         {receipt.credentialType ? ` · ${receipt.credentialType}` : ''}
       </p>
-      <h3 className="ticket__rank display">{receipt.title}</h3>
+      <div className="ticket__head">
+        <h3 className="ticket__rank display">{receipt.title}</h3>
+        <span
+          className="ticket__stamp display"
+          data-reveal="stamp"
+          aria-label={`Status: ${stampText}`}
+        >
+          {stampText}
+        </span>
+      </div>
       <p className="ticket__event">{receipt.issuer}</p>
       <p className="ticket__detail label">{detailText}</p>
 
       <div className="ticket__built">
         <span className="label">Evidence</span>
-        {hasUrl && receipt.credentialUrl.value ? (
+        {verifiedLinks.length > 0 ? (
+          <div className="ticket__links">
+            {verifiedLinks.map((link) => (
+              <a
+                key={link.url}
+                className="textlink"
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        ) : hasSingleUrl && receipt.credentialUrl.value ? (
           <a
             className="textlink"
             href={receipt.credentialUrl.value}
@@ -36,15 +60,9 @@ export function ReceiptTicket({ receipt }: ReceiptTicketProps) {
             View credential
           </a>
         ) : (
-          <span className="ticket__note">
-            {receipt.credentialUrl.note ?? 'Public verification link TBD.'}
-          </span>
+          <span className="ticket__note">{receipt.evidenceNote}</span>
         )}
       </div>
-
-      <span className="ticket__stamp display" aria-label={`Status: ${stampText}`}>
-        {stampText}
-      </span>
     </li>
   );
 }

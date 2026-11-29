@@ -26,12 +26,17 @@ const TILTS = ['-1.2deg', '1.4deg', '-1.2deg', '1.4deg'];
 export function PolaroidStrip({ items }: PolaroidStripProps) {
   return (
     <section className="snaps" aria-labelledby="snaps-title">
-      <p id="snaps-title" className="snaps__label label">
+      <p id="snaps-title" className="snaps__label label" data-reveal="up">
         OFF THE PAGE
       </p>
       <ul className="snaps__row" role="list">
         {items.map((slot, idx) => (
-          <li key={slot.id} className="snap" style={{ '--tilt': TILTS[idx] } as React.CSSProperties}>
+          <li
+            key={slot.id}
+            className="snap"
+            data-reveal="deal"
+            style={{ '--tilt': TILTS[idx] } as React.CSSProperties}
+          >
             <figure className="snap__fig">
               {/* Photo placeholder — replace with <Image> when photos are approved */}
               <div
