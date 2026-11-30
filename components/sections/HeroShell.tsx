@@ -1,5 +1,5 @@
-import Image from 'next/image';
 import { HeroBackdrop } from '@/components/sections/HeroBackdrop';
+import { LivingHeroArt } from '@/components/sections/LivingHeroArt';
 import { portfolioContent } from '@/data/portfolio';
 
 function SplitWord({ word }: { word: string }) {
@@ -30,18 +30,12 @@ export function HeroShell() {
       <HeroBackdrop />
 
       <div className="hero__art" data-intro="art">
-        <div className="living" aria-hidden="true">
-          <Image
-            className="living__img"
-            src="/art/hero-silhouette.png"
-            width={1264}
-            height={848}
-            alt=""
-            priority
-            sizes="(max-width: 767px) 84vw, 60vw"
-            style={{ objectPosition: '72% 100%' }}
-          />
-        </div>
+        <LivingHeroArt
+          src="/illustrations/opening/hero-wanderer.webp"
+          width={1219}
+          height={1290}
+          sizes="(max-width: 767px) 84vw, 60vw"
+        />
       </div>
 
       <div className="hero__stage">

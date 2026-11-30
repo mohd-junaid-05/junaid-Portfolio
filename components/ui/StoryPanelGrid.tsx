@@ -33,11 +33,25 @@ const VARIANT_CLASS: Record<string, string> = {
 };
 
 const VARIANT_ART: Record<string, string> = {
-  place: '/art/story-panel-01.svg',
+  place: '/illustrations/story/hyderabad-comic.webp',
   quote: '/art/story-panel-02.svg',
-  deadline: '/art/story-panel-03.svg',
+  deadline: '/illustrations/story/wanderer-running.webp',
   now: '/art/story-panel-04.svg',
-  motto: '/art/story-panel-05.svg',
+  motto: '/illustrations/story/lakeside-comic.webp',
+};
+
+const VARIANT_ZOOM: Record<string, { from: string; to: string }> = {
+  place: { from: '1', to: '1.14' },
+  deadline: { from: '1.22', to: '1.10' },
+  now: { from: '1.02', to: '1.12' },
+  motto: { from: '1.02', to: '1.14' },
+};
+
+const VARIANT_PARALLAX: Record<string, { y?: string; x?: string }> = {
+  place: { y: '6' },
+  deadline: { x: '-5' },
+  now: { y: '4' },
+  motto: { y: '-5' },
 };
 
 /** True when the panel uses a dark (on-ink) background */
@@ -49,14 +63,16 @@ export function StoryPanelGrid({ panels }: StoryPanelGridProps) {
     <ol className="spage" aria-label="Story panels in reading order">
       {panels.map((panel) => {
         const isInk = IS_INK_VARIANT(panel.variant);
-        const artSrc = VARIANT_ART[panel.variant] ?? '/art/story-panel-01.svg';
+        const artSrc = VARIANT_ART[panel.variant] ?? '/illustrations/story/hyderabad-comic.webp';
+        const zoom = VARIANT_ZOOM[panel.variant];
+        const parallax = VARIANT_PARALLAX[panel.variant];
         const bodyText = panel.body.value ?? 'Details pending confirmation.';
 
         return (
           <li
             key={panel.index}
             className={`spanel ${VARIANT_CLASS[panel.variant] ?? ''}`}
-            data-reveal="fade"
+            data-reveal="clip"
           >
             {/* Panel number badge */}
             <p className="spanel__no" aria-hidden="true">
@@ -64,13 +80,20 @@ export function StoryPanelGrid({ panels }: StoryPanelGridProps) {
             </p>
 
             {/* Background illustration (multiply-blended) */}
-            <div className="spanel__bg" aria-hidden="true">
+            <div
+              className="spanel__bg"
+              aria-hidden="true"
+              data-parallax={parallax?.y}
+              data-parallax-x={parallax?.x}
+            >
               <Image
                 src={artSrc}
                 alt=""
                 fill
                 sizes="(min-width: 900px) 42vw, 100vw"
                 className="spanel__bg-img"
+                data-zoom-from={zoom?.from}
+                data-zoom={zoom?.to}
               />
             </div>
 

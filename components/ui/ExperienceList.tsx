@@ -37,7 +37,7 @@ export function ExperienceList({ items }: ExperienceListProps) {
               <ContentStatus status={item.period.status} />
             </p>
             {/* Giant outline number — desktop only (hidden mobile via CSS) */}
-            <p className="xp__no display" aria-hidden="true">
+            <p className="xp__no display" data-parallax="-8" aria-hidden="true">
               {item.index}
             </p>
           </div>

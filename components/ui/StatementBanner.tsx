@@ -21,11 +21,11 @@ export function StatementBanner({ phrases }: StatementBannerProps) {
     >
       <div className="statement__cut" data-reveal="slit">
         <span className="statement__lines" aria-hidden="true" />
-        <picture className="art statement__art">
+        <picture className="art statement__art" data-parallax="5">
           <img
-            src="/art/statement-eyes.svg"
-            width={2100}
-            height={800}
+            src="/illustrations/transitions/wanderer-eyes.webp"
+            width={1920}
+            height={640}
             alt=""
             loading="lazy"
             decoding="async"
