@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next';
 import { getApprovedProjects } from '@/lib/projects';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const siteUrl =
+    process.env.NEXT_PUBLIC_SITE_URL || 'https://junaid-portfolio-brown.vercel.app';
   const approvedWork = getApprovedProjects().map((project) => ({
     url: `${siteUrl}/work/${project.slug}`,
     changeFrequency: 'monthly' as const,

@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: WorkPageProps): Promise<Metad
   const isApproved = project.caseStudyStatus === 'approved';
   const title = `${project.caseStudy.seoTitle} — ${portfolioContent.identity.fullName}`;
   const description = project.caseStudy.seoDescription;
-  const ogImage = project.coverImage ?? '/opengraph-image';
+  const ogImage = project.coverImage ?? '/og-image.png';
 
   return {
     title,

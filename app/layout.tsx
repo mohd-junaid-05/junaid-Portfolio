@@ -61,7 +61,16 @@ const changa = Changa({
   variable: '--font-urdu-changa',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://junaid-portfolio-brown.vercel.app';
+
+const ogImage = {
+  url: '/og-image.png',
+  width: 1200,
+  height: 630,
+  type: 'image/png',
+  alt: 'Mohd Junaid — Full-Stack Developer & AI Engineer portfolio preview',
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -79,12 +88,21 @@ export const metadata: Metadata = {
     title: 'Mohd Junaid — Full-Stack Developer & AI Engineer',
     description:
       'Portfolio of Mohd Junaid — B.Tech CSE student at SCET Hyderabad, President of NEXUS Coding Club, and builder of Repnex, Roomify, Ghost AI, and NigamSetu.',
+    images: [ogImage],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Mohd Junaid — Full-Stack Developer & AI Engineer',
     description:
       'Portfolio of Mohd Junaid — B.Tech CSE student at SCET Hyderabad, President of NEXUS Coding Club, and builder of Repnex, Roomify, Ghost AI, and NigamSetu.',
+    images: [
+      {
+        url: '/og-image.png',
+        width: 1200,
+        height: 630,
+        alt: ogImage.alt,
+      },
+    ],
   },
   robots: {
     index: true,
