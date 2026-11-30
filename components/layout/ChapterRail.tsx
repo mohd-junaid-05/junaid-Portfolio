@@ -15,6 +15,14 @@ function resolveActiveChapterLabel(): string | null {
     }
   }
 
+  const strategyEl = document.getElementById('strategy');
+  if (strategyEl) {
+    const r = strategyEl.getBoundingClientRect();
+    if (r.top <= anchorY && r.bottom >= anchorY) {
+      return 'INTERLUDE — Strategy';
+    }
+  }
+
   for (const chapter of CHAPTERS) {
     const sec = document.getElementById(chapter.id);
     if (!sec) continue;

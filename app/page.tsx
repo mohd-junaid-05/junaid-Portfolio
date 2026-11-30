@@ -1,5 +1,6 @@
 import { HydrationMarker } from '@/components/motion/HydrationMarker';
 import { CapabilitiesShell } from '@/components/sections/CapabilitiesShell';
+import { ChessSection } from '@/components/sections/chess/ChessSection';
 import { ContactShell } from '@/components/sections/ContactShell';
 import { ExperienceShell } from '@/components/sections/ExperienceShell';
 import { HeroShell } from '@/components/sections/HeroShell';
@@ -62,6 +63,7 @@ export default function HomePage() {
       <StoryShell />
       <ExperienceShell />
       <ReceiptsShell />
+      <ChessSection />
       <TapesDivider
         variant="paper-ink"
         trackA={openingTapes.trackA}
