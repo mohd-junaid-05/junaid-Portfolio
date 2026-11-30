@@ -464,7 +464,7 @@ export const portfolioContent: PortfolioContent = {
       heading: 'NEXUS Club',
       body: {
         value:
-          'Co-founded NEXUS in March 2025, served as Vice President running agile sprints and workshops, and now lead 50+ members as President.',
+          'Joined NEXUS in March 2025 as a member, grew into Vice President running agile sprints and workshops, and now lead 50+ members as President.',
         status: 'verified',
       },
     },
@@ -540,11 +540,24 @@ export const portfolioContent: PortfolioContent = {
         'Conduct technical sessions and workshops on web development, Git, and AI-assisted coding.',
         'Mentor members from core fundamentals to shipping their first deployed applications.',
       ],
-      tags: ['50+ Members', 'Workshops', 'Mentoring', 'Public Speaking'],
+      tags: ['Leadership', 'Team Management', 'Mentoring', 'Workshops'],
       status: 'verified',
     },
     {
       index: '02',
+      title: 'AI Specialist — Project Dinamo',
+      organization: 'Handshake AI',
+      period: { value: 'Jul 2026 – Sep 2026', status: 'verified' },
+      kind: 'AI Evaluation & Benchmarking',
+      highlights: [
+        'Tested, debugged, and improved evaluation benchmarks for terminal-based LLMs and autonomous coding agents on Project Dinamo.',
+        'Validated containerized CLI tasks, deterministic reference scripts, and evaluation rubrics across real-world engineering workflows.',
+      ],
+      tags: ['Terminal-Bench', 'LLM Evaluation', 'Docker', 'CLI Agents'],
+      status: 'verified',
+    },
+    {
+      index: '03',
       title: 'Vice President — NEXUS Club',
       organization: 'Shadan College of Engineering and Technology, Hyderabad',
       period: { value: 'Jan 2026 – Sep 2026', status: 'verified' },
@@ -553,19 +566,7 @@ export const portfolioContent: PortfolioContent = {
         'Planned and delivered coding workshops, hackathon prep sessions, and technical talks for 50+ active members.',
         'Drove team projects using agile practices—sprint planning, task breakdown, peer code review, and iterative delivery.',
       ],
-      tags: ['Sprint Planning', 'Code Review', 'Hackathon Prep'],
-      status: 'verified',
-    },
-    {
-      index: '03',
-      title: 'Co-Founder — NEXUS Club',
-      organization: 'Shadan College of Engineering and Technology, Hyderabad',
-      period: { value: 'Mar 2025 – Jan 2026', status: 'verified' },
-      kind: 'Co-Founder',
-      highlights: [
-        'Co-founded the club from scratch—recruited the founding membership, defined the technical charter, and built the first semester event calendar.',
-      ],
-      tags: ['Club Charter', 'Community Building'],
+      tags: ['Technical Support', 'Programming', 'Sprint Planning', 'Code Review'],
       status: 'verified',
     },
     {
