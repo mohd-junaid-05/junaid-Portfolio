@@ -24,7 +24,6 @@ interface ChessSceneProps {
   invalidateRef: MutableRefObject<(() => void) | null>;
   isCompact: boolean;
   pointerEnabled: boolean;
-  onContextLost: () => void;
 }
 
 function readActiveAccentHex(): string {
@@ -37,10 +36,8 @@ function readActiveAccentHex(): string {
 
 function InvalidateBridge({
   invalidateRef,
-  onContextLost,
 }: {
   invalidateRef: MutableRefObject<(() => void) | null>;
-  onContextLost: () => void;
 }) {
   const { invalidate, gl } = useThree();
 
@@ -56,13 +53,17 @@ function InvalidateBridge({
     const dom = gl.domElement;
     const handleLost = (e: Event) => {
       e.preventDefault();
-      onContextLost();
+    };
+    const handleRestored = () => {
+      invalidate();
     };
     dom.addEventListener('webglcontextlost', handleLost, false);
+    dom.addEventListener('webglcontextrestored', handleRestored, false);
     return () => {
       dom.removeEventListener('webglcontextlost', handleLost, false);
+      dom.removeEventListener('webglcontextrestored', handleRestored, false);
     };
-  }, [gl, onContextLost]);
+  }, [gl, invalidate]);
 
   return null;
 }
@@ -73,7 +74,6 @@ export default function ChessScene({
   invalidateRef,
   isCompact,
   pointerEnabled,
-  onContextLost,
 }: ChessSceneProps) {
   const [accentHex, setAccentHex] = useState<string>(() => readActiveAccentHex());
 
@@ -113,7 +113,6 @@ export default function ChessScene({
       gl={{
         antialias: true,
         alpha: true,
-        powerPreference: 'high-performance',
         toneMapping: THREE.ACESFilmicToneMapping,
         toneMappingExposure: 1.05,
       }}
@@ -124,7 +123,7 @@ export default function ChessScene({
       aria-hidden="true"
       className="strategy__canvas"
     >
-      <InvalidateBridge invalidateRef={invalidateRef} onContextLost={onContextLost} />
+      <InvalidateBridge invalidateRef={invalidateRef} />
       <ChessCamera
         progressRef={progressRef}
         pointerRef={pointerRef}

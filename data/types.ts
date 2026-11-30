@@ -26,7 +26,7 @@ export type ChapterAnchorId =
 
 export interface ChapterDefinition {
   number: string;
-  kanji: string;
+  urdu: string;
   id: ChapterAnchorId;
   title: string;
   navLabel?: string;
@@ -106,6 +106,10 @@ export interface StoryPanelItem {
 
 export interface PolaroidPlaceholder {
   id: string;
+  src: string;
+  width: number;
+  height: number;
+  objectPosition?: string;
   caption: VerifiableValue<string>;
   alt: string;
   status: VerificationStatus;

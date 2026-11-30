@@ -23,8 +23,8 @@ export function ProjectCaseHeader({ project }: ProjectCaseHeaderProps) {
       </Link>
 
       <p className="case__kicker label">
-        <span className="jp" lang="ja" aria-hidden="true">
-          第二章
+        <span className="ur" lang="ur" dir="rtl" aria-hidden="true">
+          باب دوم
         </span>
         <span aria-hidden="true">{'//'}</span>
         Chapter 02.{project.index} &mdash; {project.caseStudy.category}

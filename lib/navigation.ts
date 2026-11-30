@@ -3,14 +3,14 @@ import type { ChapterDefinition } from '@/data/types';
 export const CHAPTERS: ChapterDefinition[] = [
   {
     number: '01',
-    kanji: '第一章',
+    urdu: 'باب اوّل',
     id: 'opening',
     title: 'Opening',
     surface: 'on-paper',
   },
   {
     number: '02',
-    kanji: '第二章',
+    urdu: 'باب دوم',
     id: 'work',
     title: 'Selected Work',
     navLabel: 'Work',
@@ -18,7 +18,7 @@ export const CHAPTERS: ChapterDefinition[] = [
   },
   {
     number: '03',
-    kanji: '第三章',
+    urdu: 'باب سوم',
     id: 'stack',
     title: 'The Stack',
     navLabel: 'Stack',
@@ -26,7 +26,7 @@ export const CHAPTERS: ChapterDefinition[] = [
   },
   {
     number: '04',
-    kanji: '第四章',
+    urdu: 'باب چہارم',
     id: 'story',
     title: 'The Author',
     navLabel: 'About',
@@ -34,28 +34,28 @@ export const CHAPTERS: ChapterDefinition[] = [
   },
   {
     number: '05',
-    kanji: '第五章',
+    urdu: 'باب پنجم',
     id: 'experience',
     title: 'Experience',
     surface: 'on-paper-2',
   },
   {
     number: '06',
-    kanji: '第六章',
+    urdu: 'باب ششم',
     id: 'receipts',
     title: 'Credentials',
     surface: 'on-paper',
   },
   {
     number: '07',
-    kanji: '第七章',
+    urdu: 'باب ہفتم',
     id: 'capabilities',
     title: 'Capabilities',
     surface: 'on-accent',
   },
   {
     number: '08',
-    kanji: '第八章',
+    urdu: 'باب ہشتم',
     id: 'contact',
     title: 'Contact',
     navLabel: 'Contact',

@@ -17,6 +17,7 @@ import { evaluateChessTimeline, NARRATIVE_ACTS } from '@/lib/chess/timeline';
 import type { NarrativeAct } from '@/lib/chess/types';
 import { ChessFallback } from './ChessFallback';
 import { ChessOverlay } from './ChessOverlay';
+import './chess.css';
 
 const LazyChessScene = dynamic(() => import('./ChessScene'), {
   ssr: false,
@@ -58,7 +59,6 @@ export function ChessSection() {
   const sanTextRef = useRef<HTMLSpanElement | null>(null);
 
   const [shouldLoad3D, setShouldLoad3D] = useState(false);
-  const [contextLost, setContextLost] = useState(false);
   const [isCompact, setIsCompact] = useState(false);
   const [pointerEnabled, setPointerEnabled] = useState(false);
 
@@ -73,7 +73,7 @@ export function ChessSection() {
     () => true
   );
 
-  const useFallback = !motionEnabled || !webglSupported || contextLost;
+  const isStaticMode = !motionEnabled || !webglSupported;
 
   // Responsive viewport & fine-pointer detection
   useEffect(() => {
@@ -93,7 +93,7 @@ export function ChessSection() {
 
   // Lazy-load 3D scene shortly before visitor scrolls into `#strategy`
   useEffect(() => {
-    if (useFallback || shouldLoad3D) return;
+    if (!webglSupported || shouldLoad3D) return;
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setShouldLoad3D(true);
@@ -111,11 +111,22 @@ export function ChessSection() {
     );
     observer.observe(el);
     return () => observer.disconnect();
-  }, [useFallback, shouldLoad3D]);
+  }, [webglSupported, shouldLoad3D]);
+
+  // When motion is disabled, hold the 3D board at the final checkmate frame (p = 1)
+  useEffect(() => {
+    if (!motionEnabled) {
+      progressRef.current = 1;
+      pointerRef.current.active = false;
+      setAct(NARRATIVE_ACTS[5]);
+      setIsCheckmate(true);
+      invalidateRef.current?.();
+    }
+  }, [motionEnabled]);
 
   // Bind deterministic GSAP ScrollTrigger progress without pin-spacer reparenting
   useEffect(() => {
-    if (useFallback) return;
+    if (isStaticMode) return;
     const section = sectionRef.current;
     if (!section) return;
 
@@ -166,11 +177,11 @@ export function ChessSection() {
     return () => {
       ctx.revert();
     };
-  }, [useFallback]);
+  }, [isStaticMode]);
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLElement>) => {
-      if (!pointerEnabled || useFallback) return;
+      if (!pointerEnabled || isStaticMode) return;
       const rect = e.currentTarget.getBoundingClientRect();
       if (rect.width <= 0 || rect.height <= 0) return;
       const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
@@ -180,7 +191,7 @@ export function ChessSection() {
       pointerRef.current.active = true;
       invalidateRef.current?.();
     },
-    [pointerEnabled, useFallback]
+    [pointerEnabled, isStaticMode]
   );
 
   const handlePointerLeave = useCallback(() => {
@@ -188,16 +199,12 @@ export function ChessSection() {
     invalidateRef.current?.();
   }, []);
 
-  const handleContextLost = useCallback(() => {
-    setContextLost(true);
-  }, []);
-
   return (
     <section
       ref={sectionRef}
       id="strategy"
       aria-labelledby="strategy-title"
-      className={`strategy on-ink${useFallback ? ' strategy--static' : ''}`}
+      className={`strategy on-ink${isStaticMode ? ' strategy--static' : ''}`}
       onPointerMove={handlePointerMove}
       onPointerLeave={handlePointerLeave}
     >
@@ -207,7 +214,7 @@ export function ChessSection() {
           <div className="strategy__vignette" />
         </div>
 
-        {useFallback ? (
+        {!webglSupported ? (
           <ChessFallback />
         ) : shouldLoad3D ? (
           <LazyChessScene
@@ -216,10 +223,9 @@ export function ChessSection() {
             invalidateRef={invalidateRef}
             isCompact={isCompact}
             pointerEnabled={pointerEnabled}
-            onContextLost={handleContextLost}
           />
         ) : (
-          <ChessFallback />
+          <div className="strategy__loading" aria-hidden="true" />
         )}
 
         <ChessOverlay
@@ -228,7 +234,7 @@ export function ChessSection() {
           progressBarRef={progressBarRef}
           plyTextRef={plyTextRef}
           sanTextRef={sanTextRef}
-          isFallback={useFallback}
+          isFallback={isStaticMode}
         />
       </div>
     </section>

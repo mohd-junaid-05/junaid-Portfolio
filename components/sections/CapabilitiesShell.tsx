@@ -34,7 +34,7 @@ export function CapabilitiesShell() {
 
       <ChapterHeader
         number="07"
-        kanji="第七章"
+        urdu="باب ہفتم"
         chapterName="Capabilities"
         titlePrefix="Core Capabilities"
         intro="Full-stack engineering, grounded AI pipelines, and technical leadership—each backed by deployed products and club workshops."

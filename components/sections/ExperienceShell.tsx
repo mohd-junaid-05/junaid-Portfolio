@@ -17,7 +17,7 @@ export function ExperienceShell() {
     <section id="experience" aria-labelledby="experience-title" className="chapter on-paper-2 experience">
       <ChapterHeader
         number="05"
-        kanji="第五章"
+        urdu="باب پنجم"
         chapterName="Experience"
         titlePrefix="On The"
         titleAccent="Job"

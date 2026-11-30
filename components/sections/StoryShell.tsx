@@ -18,7 +18,7 @@ export function StoryShell() {
     <section id="story" aria-labelledby="story-title" className="chapter on-paper story">
       <ChapterHeader
         number="04"
-        kanji="第四章"
+        urdu="باب چہارم"
         chapterName="Story"
         titlePrefix="The"
         titleAccent="Author"

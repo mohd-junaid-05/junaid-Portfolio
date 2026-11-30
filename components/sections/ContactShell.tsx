@@ -37,7 +37,7 @@ export function ContactShell() {
 
       <ChapterHeader
         number="08"
-        kanji="第八章"
+        urdu="باب ہشتم"
         chapterName="Contact"
         titlePrefix="Next Chapter:"
         titleAccent="Get In Touch."

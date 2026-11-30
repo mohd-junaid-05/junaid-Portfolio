@@ -1,6 +1,6 @@
 interface ChapterHeaderProps {
   number: string;
-  kanji: string;
+  urdu: string;
   chapterName: string;
   titlePrefix: string;
   titleAccent?: string;
@@ -10,12 +10,12 @@ interface ChapterHeaderProps {
 }
 
 /**
- * Shared editorial chapter header primitive: watermark numeral, Japanese + mono chapter kicker,
+ * Shared editorial chapter header primitive: watermark numeral, Urdu + mono chapter kicker,
  * two-tone display heading, and optional lede paragraph.
  */
 export function ChapterHeader({
   number,
-  kanji,
+  urdu,
   chapterName,
   titlePrefix,
   titleAccent,
@@ -35,8 +35,8 @@ export function ChapterHeader({
         {number}
       </span>
       <p className="chead__label label" data-reveal={revealAttr}>
-        <span className="jp" aria-hidden="true">
-          {kanji}
+        <span className="ur" lang="ur" dir="rtl" aria-hidden="true">
+          {urdu}
         </span>
         <span>
           {'//'} Chapter {number} &mdash; {chapterName}

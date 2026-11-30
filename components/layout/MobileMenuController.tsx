@@ -111,8 +111,8 @@ export function MobileMenuController() {
                 >
                   <span className="menu__no">{chapter.number}</span>
                   <span className="menu__label">{chapter.title}</span>
-                  <span className="menu__jp" aria-hidden="true" lang="ja">
-                    {chapter.kanji}
+                  <span className="menu__ur" aria-hidden="true" lang="ur" dir="rtl">
+                    {chapter.urdu}
                   </span>
                 </Link>
               </li>

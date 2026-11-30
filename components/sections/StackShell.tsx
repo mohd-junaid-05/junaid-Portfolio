@@ -22,7 +22,7 @@ export function StackShell() {
       >
         <ChapterHeader
           number="03"
-          kanji="第三章"
+          urdu="باب سوم"
           chapterName="The Stack"
           titlePrefix="The"
           titleAccent="Stack"

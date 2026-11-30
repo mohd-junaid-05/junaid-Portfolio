@@ -58,8 +58,8 @@ export function SiteHeader() {
                 >
                   <span className="label text-accent-hi">{chapter.number}</span>
                   <span className="display text-3xl">{chapter.title}</span>
-                  <span className="jp text-sm opacity-60" aria-hidden="true" lang="ja">
-                    {chapter.kanji}
+                  <span className="ur text-sm opacity-60" aria-hidden="true" lang="ur" dir="rtl">
+                    {chapter.urdu}
                   </span>
                 </Link>
               </li>

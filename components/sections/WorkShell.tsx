@@ -21,7 +21,7 @@ export function WorkShell() {
     <section id="work" aria-labelledby="work-title" className="chapter work on-paper-2">
       <ChapterHeader
         number="02"
-        kanji="第二章"
+        urdu="باب دوم"
         chapterName="Selected Work"
         titlePrefix="Selected"
         titleAccent="Work"

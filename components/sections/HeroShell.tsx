@@ -41,8 +41,8 @@ export function HeroShell() {
       <div className="hero__stage">
         <div className="hero__top" data-intro="fade">
           <p className="hero__mark" aria-hidden="true">
-            <span className="jp" lang="ja">
-              第一章
+            <span className="ur" lang="ur" dir="rtl">
+              باب اوّل
             </span>
             <span className="label">Chapter 01</span>
           </p>

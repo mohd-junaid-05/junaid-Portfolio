@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import {
   Anton,
   Archivo,
+  Changa,
   Instrument_Serif,
   JetBrains_Mono,
   Shippori_Mincho,
@@ -53,6 +54,13 @@ const shipporiMincho = Shippori_Mincho({
   variable: '--font-shippori',
 });
 
+const changa = Changa({
+  weight: '800',
+  subsets: ['arabic'],
+  display: 'swap',
+  variable: '--font-urdu-changa',
+});
+
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
 
 export const metadata: Metadata = {
@@ -90,6 +98,7 @@ const fontVariables = [
   instrumentSerif.variable,
   jetbrainsMono.variable,
   shipporiMincho.variable,
+  changa.variable,
 ].join(' ');
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {

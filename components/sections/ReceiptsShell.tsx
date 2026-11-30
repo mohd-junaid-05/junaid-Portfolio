@@ -17,7 +17,7 @@ export function ReceiptsShell() {
     <section id="receipts" aria-labelledby="receipts-title" className="chapter on-paper receipts">
       <ChapterHeader
         number="06"
-        kanji="第六章"
+        urdu="باب ششم"
         chapterName="Credentials"
         titlePrefix="Verified"
         titleAccent="Receipts"
