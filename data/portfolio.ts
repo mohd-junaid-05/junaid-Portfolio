@@ -554,7 +554,7 @@ export const portfolioContent: PortfolioContent = {
       heading: 'NEXUS Club',
       body: {
         value:
-          'Joined NEXUS in March 2025 as a member, grew into Vice President running agile sprints and workshops, and now lead 50+ members as President.',
+          'Joined NEXUS in March 2025 as a member, grew into Vice President running agile sprints and workshops, and now lead the club as President.',
         status: 'verified',
       },
     },
@@ -626,7 +626,7 @@ export const portfolioContent: PortfolioContent = {
       period: { value: 'Sep 2026 – Present', status: 'verified' },
       kind: 'Leadership',
       highlights: [
-        'Lead the club’s team, planning, and technical events for 50+ members, setting direction and keeping projects on schedule.',
+        'Lead the club’s team, planning, and technical events, setting direction and keeping projects on schedule.',
         'Conduct technical sessions and workshops on web development, Git, and AI-assisted coding.',
         'Mentor members from core fundamentals to shipping their first deployed applications.',
       ],
@@ -653,7 +653,7 @@ export const portfolioContent: PortfolioContent = {
       period: { value: 'Jan 2026 – Sep 2026', status: 'verified' },
       kind: 'Leadership',
       highlights: [
-        'Planned and delivered coding workshops, hackathon prep sessions, and technical talks for 50+ active members.',
+        'Planned and delivered coding workshops, hackathon prep sessions, and technical talks for club members.',
         'Drove team projects using agile practices—sprint planning, task breakdown, peer code review, and iterative delivery.',
       ],
       tags: ['Technical Support', 'Programming', 'Sprint Planning', 'Code Review'],
@@ -995,7 +995,7 @@ export const portfolioContent: PortfolioContent = {
       index: '04',
       title: 'Tech leadership',
       description:
-        'Leading the 50+ member NEXUS Coding Club at SCET Hyderabad—facilitating Git, web, and AI workshops, sprint planning, and peer code reviews.',
+        'Leading the NEXUS Coding Club at SCET Hyderabad—facilitating Git, web, and AI workshops, sprint planning, and peer code reviews.',
       proofLabels: ['NEXUS President', 'Workshops'],
       status: 'verified',
     },
@@ -1037,7 +1037,7 @@ export const portfolioContent: PortfolioContent = {
   },
   footer: {
     volumeLabel: 'END OF VOLUME 01',
-    leadershipCredit: 'President, NEXUS Coding Club · SCET Hyderabad (50+ Members)',
+    leadershipCredit: 'President, NEXUS Coding Club · SCET Hyderabad',
     stackCredit: 'Next.js 16, React 19, TypeScript, Tailwind CSS, GSAP, Lenis',
     copyrightYear: '2026',
   },
