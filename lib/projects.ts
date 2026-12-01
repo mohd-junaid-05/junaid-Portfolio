@@ -1,11 +1,18 @@
 import { portfolioContent } from '@/data/portfolio';
-import type { ProjectItem } from '@/data/types';
+import type { ArchiveProjectItem, ProjectItem } from '@/data/types';
 
 /**
- * Returns all projects from the single authoritative registry.
+ * Returns all featured projects from the single authoritative registry.
  */
 export function getAllProjects(): ProjectItem[] {
   return portfolioContent.projects;
+}
+
+/**
+ * Returns the additional archive projects (A1-A4) rendered on the shelf and archive rows.
+ */
+export function getArchiveProjects(): ArchiveProjectItem[] {
+  return portfolioContent.archiveProjects;
 }
 
 /**

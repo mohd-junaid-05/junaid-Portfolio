@@ -1,28 +1,91 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import gsap from 'gsap';
-import type { ProjectItem } from '@/data/types';
+import type { ArchiveProjectItem, ProjectItem } from '@/data/types';
 import { useMotionRuntime } from '@/components/motion/MotionProvider';
 import { POINTER_CONFIG, RESPONSIVE_GATES } from '@/lib/motion/config';
 
 interface ProjectShelfProps {
   projects: ProjectItem[];
+  archiveProjects: ArchiveProjectItem[];
 }
 
-const TOME_VARIANTS = ['', 'tome--2', 'tome--3', 'tome--4'] as const;
+interface ShelfVolume {
+  id: string;
+  index: string;
+  title: string;
+  spineTitle: string;
+  roleOrCategory: string;
+  summary: string;
+  badge: string;
+  kind: 'featured' | 'archive';
+  href: string;
+  ariaLabel: string;
+  spineScale?: number;
+}
 
 /**
- * Interactive 3D book-spine shelf (`ALSO ON THE SHELF`) matching the reference's
- * `.shelf` / `.tome` pattern (`E-013`, `E-034`) with Phase 18 cursor-proximity
- * lift/lean response and synchronized project info readout.
+ * Color variant sequence across the 8 volumes so adjacent spines contrast cleanly
+ * and the final leaning volume (A4) carries the accent color like the reference.
  */
-export function ProjectShelf({ projects }: ProjectShelfProps) {
+const TOME_VARIANTS = [
+  '',
+  'tome--2',
+  'tome--3',
+  'tome--4',
+  'tome--3',
+  '',
+  'tome--4',
+  'tome--2',
+] as const;
+
+const TOME_THICKNESS = [3.2, 3.55, 3.9, 3.2, 3.55, 3.2, 3.4, 3.55] as const;
+const TOME_HEIGHT_SCALE = [0.99, 0.94, 1.04, 0.96, 1.02, 0.93, 0.98, 0.95] as const;
+
+/**
+ * Interactive 3D book-spine shelf (`ALSO ON THE SHELF`) and compact numbered
+ * archive list (`A1`–`A4`), matching the reference's `.shelf` / `.tome` / `.row`
+ * composition with cursor-proximity lift/lean response and synchronized row/book
+ * hover highlighting.
+ */
+export function ProjectShelf({ projects, archiveProjects }: ProjectShelfProps) {
   const { motionEnabled } = useMotionRuntime();
-  const [pulledSlug, setPulledSlug] = useState<string | null>(null);
-  const [activeSlug, setActiveSlug] = useState<string | null>(null);
+  const [pulledId, setPulledId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<string | null>(null);
   const shelfRef = useRef<HTMLDivElement | null>(null);
+
+  const volumes = useMemo<ShelfVolume[]>(() => {
+    const featuredVolumes: ShelfVolume[] = projects.map((p) => ({
+      id: p.slug,
+      index: p.index,
+      title: p.name,
+      spineTitle: p.name,
+      roleOrCategory: p.role.value ?? 'Project',
+      summary: p.summary.value ?? p.summary.note ?? '',
+      badge: p.badge.value ?? 'Volume',
+      kind: 'featured',
+      href: `/work/${p.slug}`,
+      ariaLabel: `Open ${p.name} case study (Project ${p.index})`,
+    }));
+
+    const archiveVolumes: ShelfVolume[] = archiveProjects.map((a) => ({
+      id: a.id,
+      index: a.archiveNumber,
+      title: a.title,
+      spineTitle: a.shortTitle,
+      roleOrCategory: a.category,
+      summary: a.description,
+      badge: 'GitHub Repo',
+      kind: 'archive',
+      href: a.githubUrl,
+      ariaLabel: `Open ${a.fullName} GitHub repository in a new tab (Archive ${a.archiveNumber})`,
+      spineScale: a.spineScale,
+    }));
+
+    return [...featuredVolumes, ...archiveVolumes];
+  }, [projects, archiveProjects]);
 
   useEffect(() => {
     const shelf = shelfRef.current;
@@ -70,7 +133,6 @@ export function ProjectShelf({ projects }: ProjectShelfProps) {
         const proximity = 1 - absDist / radius;
         const eased = proximity * proximity;
         const lift = -eased * POINTER_CONFIG.shelfMaxLiftPx;
-        // Part books gently away from cursor while keeping bottom grounded
         const lean =
           absDist < 8 ? 0 : Math.sign(delta) * eased * POINTER_CONFIG.shelfMaxLeanDeg;
 
@@ -97,15 +159,15 @@ export function ProjectShelf({ projects }: ProjectShelfProps) {
         ctrl.el.style.removeProperty('transform');
       }
     };
-  }, [motionEnabled]);
+  }, [motionEnabled, volumes.length]);
 
-  const handleTomeClick = (slug: string) => {
-    setPulledSlug((prev) => (prev === slug ? null : slug));
-    setActiveSlug(slug);
+  const handleTomeClick = (id: string) => {
+    setPulledId((prev) => (prev === id ? null : id));
+    setActiveId(id);
   };
 
-  const activeProject =
-    projects.find((p) => p.slug === (activeSlug ?? pulledSlug)) ?? null;
+  const currentId = activeId ?? pulledId;
+  const activeVolume = volumes.find((v) => v.id === currentId) ?? null;
 
   return (
     <div className="archive">
@@ -121,51 +183,73 @@ export function ProjectShelf({ projects }: ProjectShelfProps) {
 
         <div ref={shelfRef} className="shelf" role="region" aria-label="Project volumes shelf">
           <div className="shelf__row" data-turn="7">
-            {projects.map((project, idx) => {
+            {volumes.map((volume, idx) => {
               const variantClass = TOME_VARIANTS[idx % TOME_VARIANTS.length];
-              const isPulled = pulledSlug === project.slug;
-              const thickness = 3.2 + (idx % 3) * 0.35;
-              const heightScale = 0.94 + ((idx + 1) % 3) * 0.05;
+              const isPulled = pulledId === volume.id || activeId === volume.id;
+              const thickness = TOME_THICKNESS[idx % TOME_THICKNESS.length];
+              const heightScale = TOME_HEIGHT_SCALE[idx % TOME_HEIGHT_SCALE.length];
+
+              const tomeStyle = {
+                '--t': thickness,
+                '--k': heightScale,
+                ...(volume.spineScale ? { '--s': volume.spineScale } : {}),
+              } as React.CSSProperties;
+
+              const tomeClassName = `tome ${variantClass}${isPulled ? ' is-pulled' : ''}`;
+
+              const tomeInner = (
+                <span className="tome__box">
+                  <span className="tome__face tome__spine">
+                    <span className="tome__title">{volume.spineTitle}</span>
+                    <span className="tome__no">{volume.index}</span>
+                  </span>
+                  <span className="tome__face tome__cover">
+                    <span className="tome__coverno">{volume.index}</span>
+                    <span className="tome__covertitle">{volume.title}</span>
+                    <span className="tome__line">{volume.roleOrCategory}</span>
+                    <span className="tome__foot">{volume.badge}</span>
+                  </span>
+                  <span className="tome__face tome__side" aria-hidden="true" />
+                  <span className="tome__face tome__top" aria-hidden="true" />
+                </span>
+              );
 
               return (
-                <div key={project.slug} className="tome__place" data-reveal="drop">
+                <div key={volume.id} className="tome__place" data-reveal="drop">
                   <div className="tome__lean">
-                    <Link
-                      href={`/work/${project.slug}`}
-                      className={`tome ${variantClass}${isPulled ? ' is-pulled' : ''}`}
-                      style={
-                        {
-                          '--t': thickness,
-                          '--k': heightScale,
-                        } as React.CSSProperties
-                      }
-                      aria-label={`Open ${project.name} case study (Project ${project.index})`}
-                      data-cursor="OPEN"
-                      onPointerEnter={() => setActiveSlug(project.slug)}
-                      onPointerLeave={() => setActiveSlug(null)}
-                      onFocus={() => setActiveSlug(project.slug)}
-                      onBlur={() => setActiveSlug(null)}
-                      onClick={() => handleTomeClick(project.slug)}
-                    >
-                      <span className="tome__box">
-                        <span className="tome__face tome__spine">
-                          <span className="tome__title">{project.name}</span>
-                          <span className="tome__no">{project.index}</span>
-                        </span>
-                        <span className="tome__face tome__cover">
-                          <span className="tome__coverno">{project.index}</span>
-                          <span className="tome__covertitle">{project.name}</span>
-                          <span className="tome__line">
-                            {project.role.value ?? 'Role TBD'}
-                          </span>
-                          <span className="tome__foot">
-                            {project.badge.value ?? 'Volume'}
-                          </span>
-                        </span>
-                        <span className="tome__face tome__side" aria-hidden="true" />
-                        <span className="tome__face tome__top" aria-hidden="true" />
-                      </span>
-                    </Link>
+                    {volume.kind === 'featured' ? (
+                      <Link
+                        href={volume.href}
+                        className={tomeClassName}
+                        style={tomeStyle}
+                        aria-label={volume.ariaLabel}
+                        data-cursor="OPEN"
+                        onPointerEnter={() => setActiveId(volume.id)}
+                        onPointerLeave={() => setActiveId(null)}
+                        onFocus={() => setActiveId(volume.id)}
+                        onBlur={() => setActiveId(null)}
+                        onClick={() => handleTomeClick(volume.id)}
+                      >
+                        {tomeInner}
+                      </Link>
+                    ) : (
+                      <a
+                        href={volume.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={tomeClassName}
+                        style={tomeStyle}
+                        aria-label={volume.ariaLabel}
+                        data-cursor="OPEN"
+                        onPointerEnter={() => setActiveId(volume.id)}
+                        onPointerLeave={() => setActiveId(null)}
+                        onFocus={() => setActiveId(volume.id)}
+                        onBlur={() => setActiveId(null)}
+                        onClick={() => handleTomeClick(volume.id)}
+                      >
+                        {tomeInner}
+                      </a>
+                    )}
                   </div>
                 </div>
               );
@@ -174,24 +258,56 @@ export function ProjectShelf({ projects }: ProjectShelfProps) {
         </div>
       </div>
 
+      <ol className="archive__rows" aria-label="Additional project archive">
+        {archiveProjects.map((item) => {
+          const isHighlighted = activeId === item.id || pulledId === item.id;
+          return (
+            <li
+              key={item.id}
+              className="archive__row"
+              data-highlighted={isHighlighted ? 'true' : undefined}
+              data-reveal="up"
+            >
+              <a
+                href={item.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="archive__row-link"
+                aria-label={`Open ${item.fullName} GitHub repository in a new tab (Archive ${item.archiveNumber})`}
+                onPointerEnter={() => setActiveId(item.id)}
+                onPointerLeave={() => setActiveId(null)}
+                onFocus={() => setActiveId(item.id)}
+                onBlur={() => setActiveId(null)}
+              >
+                <span className="archive__row-no label">{item.archiveNumber}</span>
+                <span className="archive__row-title display">{item.title}</span>
+                <span className="archive__row-desc">{item.description}</span>
+                <span className="archive__row-action">
+                  <span className="label">GITHUB REPO</span>
+                  <span className="archive__row-arrow" aria-hidden="true">
+                    &#x2197;
+                  </span>
+                </span>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+
       <div className="shelf__info" aria-live="polite">
-        {activeProject ? (
+        {activeVolume ? (
           <div className="shelf__info-inner">
             <span className="label">
-              Vol. {activeProject.index} &middot; {activeProject.role.value ?? 'Project'}
+              Vol. {activeVolume.index} &middot; {activeVolume.roleOrCategory}
             </span>
-            <strong className="shelf__info-title display">{activeProject.name}</strong>
-            <span className="shelf__info-desc">
-              {activeProject.summary.value ?? activeProject.summary.note ?? ''}
-            </span>
-            {activeProject.badge.value ? (
-              <span className="tag tag--accent">{activeProject.badge.value}</span>
-            ) : null}
+            <strong className="shelf__info-title display">{activeVolume.title}</strong>
+            <span className="shelf__info-desc">{activeVolume.summary}</span>
+            <span className="tag tag--accent">{activeVolume.badge}</span>
           </div>
         ) : (
           <div className="shelf__info-inner shelf__info-inner--idle">
             <span className="label">
-              {projects.length} Volumes Indexed &middot; Hover or focus a spine to inspect
+              {volumes.length} Volumes Indexed &middot; Hover or focus a spine to inspect
             </span>
           </div>
         )}

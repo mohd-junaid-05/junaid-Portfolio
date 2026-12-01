@@ -1812,8 +1812,6 @@ html.js[data-motion='on'] .tape__track {
 /* Also on the shelf — 3D project volumes */
 .archive {
   margin-top: clamp(3rem, 7vw, 6rem);
-  padding-bottom: 1rem;
-  border-bottom: var(--rule) solid var(--ink);
 }
 
 .archive__head {
@@ -1853,9 +1851,23 @@ html.js[data-motion='on'] .tape__track {
   --u: clamp(0.66rem, 1.12vw, 1.18rem);
   --w: calc(9.2 * var(--u));
   flex: 0 0 auto;
+  max-width: 100%;
   padding-right: clamp(0rem, 3vw, 3rem);
   perspective: 1500px;
   perspective-origin: 50% 8%;
+}
+
+@media (max-width: 899px) {
+  .shelf {
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-top: 1.25rem;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .shelf::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .shelf__row {
@@ -2031,10 +2043,130 @@ html[data-motion='off'] .tome__box {
 }
 
 .shelf__info {
-  margin-top: 1.5rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid color-mix(in srgb, var(--ink) 22%, transparent);
-  min-height: 2.8rem;
+  margin-top: 1.1rem;
+  min-height: 2.2rem;
+}
+
+/* Additional project archive rows (A1-A4) */
+.archive__rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: var(--rule) solid var(--ink);
+}
+
+.archive__row {
+  border-bottom: var(--rule) solid var(--ink);
+  transition: background-color 0.25s var(--ease-slam);
+}
+
+.archive__row-link {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  grid-template-areas:
+    'no title'
+    'desc desc'
+    'action action';
+  align-items: baseline;
+  gap: 0.6rem 1.25rem;
+  padding: clamp(1.25rem, 2.5vw, 2rem) 0.5rem;
+  color: var(--ink);
+  text-decoration: none;
+  transition: color 0.25s var(--ease-slam), background-color 0.25s var(--ease-slam);
+}
+
+.archive__row-no {
+  grid-area: no;
+  color: var(--mute);
+}
+
+.archive__row-title {
+  grid-area: title;
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
+  transition: color 0.25s var(--ease-slam);
+}
+
+.archive__row-desc {
+  grid-area: desc;
+  font-size: clamp(0.95rem, 0.35vw + 0.88rem, 1.05rem);
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 56ch;
+}
+
+.archive__row-action {
+  grid-area: action;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--mute);
+  transition: color 0.25s var(--ease-slam);
+}
+
+.archive__row-arrow {
+  display: inline-block;
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.25s var(--ease-slam);
+}
+
+@media (hover: hover) {
+  .archive__row:hover,
+  .archive__row[data-highlighted='true'] {
+    background-color: color-mix(in srgb, var(--ink) 4%, transparent);
+  }
+  .archive__row:hover .archive__row-title,
+  .archive__row[data-highlighted='true'] .archive__row-title {
+    color: var(--accent);
+  }
+  .archive__row:hover .archive__row-action,
+  .archive__row[data-highlighted='true'] .archive__row-action {
+    color: var(--ink);
+  }
+  .archive__row:hover .archive__row-arrow,
+  .archive__row[data-highlighted='true'] .archive__row-arrow {
+    transform: translate(3px, -3px);
+  }
+}
+
+.archive__row-link:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: -3px;
+}
+
+@media (min-width: 700px) {
+  .archive__row-link {
+    grid-template-columns: 3.5rem minmax(11rem, 1.1fr) minmax(14rem, 1.5fr) auto;
+    grid-template-areas: 'no title desc action';
+    align-items: center;
+    gap: 1.5rem;
+    padding: clamp(1.35rem, 2.4vw, 2.1rem) 0.5rem;
+  }
+  .archive__row-action {
+    justify-content: flex-end;
+  }
+}
+
+@media (min-width: 1024px) {
+  .archive__row-link {
+    grid-template-columns: 5% 30% 45% 20%;
+    gap: 0;
+    padding: clamp(1.5rem, 2.4vw, 2.15rem) 0.5rem;
+  }
+  .archive__row-desc {
+    padding-right: 2rem;
+  }
+}
+
+html[data-motion='off'] .archive__row,
+html[data-motion='off'] .archive__row-link,
+html[data-motion='off'] .archive__row-title,
+html[data-motion='off'] .archive__row-action,
+html[data-motion='off'] .archive__row-arrow {
+  transition: none;
 }
 
 .shelf__info-inner {

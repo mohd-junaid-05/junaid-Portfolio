@@ -86,6 +86,22 @@ export interface ProjectItem {
   caseStudy: ProjectCaseStudy;
 }
 
+export interface ArchiveProjectItem {
+  id: string;
+  archiveNumber: 'A1' | 'A2' | 'A3' | 'A4';
+  title: string;
+  shortTitle: string;
+  fullName: string;
+  description: string;
+  category: string;
+  githubUrl: string;
+  liveUrl?: string;
+  stack: string[];
+  sourceReferences: string[];
+  navigationType: 'external';
+  spineScale?: number;
+}
+
 export interface SkillLayer {
   index: string;
   name: string;
@@ -189,6 +205,7 @@ export interface PortfolioContent {
     location: string;
   };
   projects: ProjectItem[];
+  archiveProjects: ArchiveProjectItem[];
   skillLayers: SkillLayer[];
   statementText: string[];
   openingTapes: {

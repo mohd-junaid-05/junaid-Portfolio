@@ -14,7 +14,7 @@ import { portfolioContent } from '@/data/portfolio';
  * Project content is driven entirely by `portfolioContent.projects`.
  */
 export function WorkShell() {
-  const { projects } = portfolioContent;
+  const { projects, archiveProjects } = portfolioContent;
   const featured = projects.filter((p) => p.featured);
 
   return (
@@ -25,7 +25,7 @@ export function WorkShell() {
         chapterName="Selected Work"
         titlePrefix="Selected"
         titleAccent="Work"
-        intro="Four full-stack AI applications shipped in 2026 across AST code analysis, 3D floor-plan rendering, multiplayer architecture, and civic verification."
+        intro="Four featured projects, each built around a real problem. More experiments and builds live on the shelf."
         titleId="work-title"
       />
 
@@ -37,7 +37,7 @@ export function WorkShell() {
         ))}
       </ol>
 
-      <ProjectShelf projects={projects} />
+      <ProjectShelf projects={projects} archiveProjects={archiveProjects} />
     </section>
   );
 }
