@@ -3921,14 +3921,18 @@ html[data-motion='off'] .hero__slash g {
   display: grid;
 }
 
+.case__gallery .case__frame {
+  aspect-ratio: 2 / 1;
+}
+
+.case__gallery .case__frame img {
+  object-position: center;
+}
+
 @media (min-width: 900px) {
   .case__gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: start;
-  }
-
-  .case__shot:nth-child(2n) {
-    margin-top: clamp(2rem, 6vw, 6rem);
   }
 }
 
